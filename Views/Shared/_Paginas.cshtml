@@ -1,0 +1,6 @@
+@model (int Pagina, int Total, string? Q, string? Filtro)
+<p class="paginas">Mostrando @Model.Pagina de @Model.Total
+  <a asp-action="Index" asp-route-q="@Model.Q" asp-route-filtro="@Model.Filtro" asp-route-pagina="@(Model.Pagina - 1)">‹</a>
+  <b>@Model.Pagina</b>
+  <a asp-action="Index" asp-route-q="@Model.Q" asp-route-filtro="@Model.Filtro" asp-route-pagina="@(Model.Pagina + 1)">›</a>
+</p>

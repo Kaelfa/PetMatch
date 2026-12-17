@@ -1,0 +1,33 @@
+@model Lista<Animal>
+<div class="container-tabela">
+  <partial name="_Busca" model='(Model.Q, Model.Filtro, new[] { "Gato", "Cachorro" })' />
+  <div class="tabela">
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Região</th>
+        <th>Tipo</th>
+        <th>Idade</th>
+        <th>Disponível</th>
+        <th></th>
+      </tr>
+      @foreach (var a in Model.Itens)
+      {
+        <tr>
+          <td>@a.ID.ToString("00")</td>
+          <td>@a.Nome</td>
+          <td>@a.Regiao</td>
+          <td>@a.Tipo</td>
+          <td>@a.Idade</td>
+          <td>@(a.Disponivel == true ? "SIM" : "Não")</td>
+          <td>@if (User.IsInRole("Administrador")) {
+            <a asp-action="Editar" asp-route-id="@a.ID" aria-label="Editar">✎</a>
+          }
+        </td>
+      </tr>
+    }
+  </table>
+</div>
+<partial name="_Paginas" model="(Model.Pagina, Model.Total, Model.Q, Model.Filtro)" />
+</div>

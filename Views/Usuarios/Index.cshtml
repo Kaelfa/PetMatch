@@ -1,0 +1,30 @@
+@model Lista<Usuario>
+<div class="container-tabela">
+  <partial name="_Busca" model='(Model.Q, Model.Filtro, new[] { "Usuario", "Administrador" })' />
+  <div class="tabela">
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Telefone</th>
+        <th>Email</th>
+        <th>Tipo</th>
+        <th>Ativo</th>
+        <th></th>
+      </tr>
+      @foreach (var u in Model.Itens)
+      {
+        <tr>
+          <td>@u.ID.ToString("00")</td>
+          <td>@u.Nome</td>
+          <td>@u.Telefone</td>
+          <td>@u.Email</td>
+          <td>@u.Tipo</td>
+          <td>@(u.Ativo == true ? "SIM" : "Não")</td>
+          <td><a asp-action="Editar" asp-route-id="@u.ID" aria-label="Editar">✎</a></td>
+        </tr>
+      }
+    </table>
+  </div>
+  <partial name="_Paginas" model="(Model.Pagina, Model.Total, Model.Q, Model.Filtro)" />
+</div>

@@ -1,0 +1,9 @@
+@model LoginForm
+<form method="post" class="cartao">
+  <h1>Acessar 🐾</h1>
+  <div asp-validation-summary="All"></div>
+  <label asp-for="Email"></label><input asp-for="Email" />
+  <label asp-for="Senha"></label><input asp-for="Senha" />
+  <a asp-action="Cadastro">Não possui conta?</a>
+  <button class="botao">Entrar</button>
+</form>

@@ -1,0 +1,11 @@
+@model (string? Q, string? Filtro, string[] Opcoes)
+<form method="get" class="busca">
+  <input name="q" value="@Model.Q" placeholder="🔍 Buscar" />
+  <select name="filtro" onchange="this.form.submit()">
+    <option value="">☰ Filtros (todos)</option>
+    @foreach (var o in Model.Opcoes)
+    {
+      <option selected="@(o == Model.Filtro)">@o</option>
+    }
+  </select>
+</form>

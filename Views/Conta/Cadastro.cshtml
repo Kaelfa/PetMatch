@@ -1,0 +1,13 @@
+@model CadastroForm
+<form method="post" class="cartao">
+  <h1>Cadastrar 🐾</h1>
+  <div asp-validation-summary="All"></div>
+  <label asp-for="Nome"></label><input asp-for="Nome" />
+  <label asp-for="Email"></label><input asp-for="Email" />
+  <label asp-for="Telefone"></label><input asp-for="Telefone" />
+  <label asp-for="Senha"></label><input asp-for="Senha" />
+  <label asp-for="Confirmar"></label><input asp-for="Confirmar" />
+  <label><input asp-for="ReceberNoticias" /> Receber notícias pelo email</label>
+  <label><input asp-for="Aceito" /> Aceito a Política de Privacidade</label>
+  <button class="botao">Cadastrar</button>
+</form>

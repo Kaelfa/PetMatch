@@ -1,0 +1,361 @@
+:root {
+    --azul: #96bbfb;
+    --cinza: #ddd;
+    --vermelho: #a81c1c
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font-family: "ABeeZee", system-ui, sans-serif;
+    background: #fff;
+    color: #111
+}
+
+nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 1rem 2rem;
+    flex-wrap: wrap
+}
+
+nav>a:first-child {
+    margin-right: auto;
+    font-size: 2rem
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+main {
+    border-radius: 10px;
+    padding: 1rem 2rem;
+    max-width: 1100px;
+    margin: auto;
+    width: 100%;
+    min-width: 0
+}
+
+.painel {
+    display: flex;
+    min-height: 100vh
+}
+
+.painel nav {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    background: var(--azul);
+    width: 200px
+}
+
+.painel nav>a:first-child {
+    margin: 0 auto
+}
+
+.painel nav form {
+    margin-top: auto
+}
+
+.hero {
+    text-align: center;
+    font-size: 1.3rem
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin: 1rem 0 0
+}
+
+.hero span {
+    color: var(--vermelho)
+}
+
+.botao {
+    box-shadow: 5px 5px 10px grey;
+    display: inline-block;
+    background: var(--azul);
+    border: 0;
+    border-radius: 6px;
+    padding: .7rem 2.5rem;
+    cursor: pointer;
+    font: inherit
+}
+
+.carrossel {
+    display: flex;
+    align-items: center;
+    gap: .5rem
+}
+
+.carrossel>div {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    flex: 1
+}
+
+.carrossel button {
+    font-size: 2.5rem;
+    border: 0;
+    background: none;
+    cursor: pointer
+}
+
+figure {
+    box-shadow: 10px 5px 10px grey;
+    margin: 10px;
+    flex: 0 0 200px;
+    background: #eee
+}
+
+figure img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover
+}
+
+figcaption {
+    padding: .5rem
+}
+
+.cartao {
+    background: var(--cinza);
+    border-radius: 8px;
+    padding: 2rem;
+    max-width: 400px;
+    margin: 2rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem
+}
+
+.cartao h1 {
+    text-align: center;
+    font-weight: 400
+}
+
+input:not([type=checkbox]),
+select {
+    border: 0;
+    border-radius: 6px;
+    padding: .7rem;
+    background: #fff;
+    font: inherit
+}
+
+.cartao>a {
+    color: #1d5fd1
+}
+
+.validation-summary-errors {
+    color: var(--vermelho)
+}
+
+.busca {
+    display: flex;
+    gap: 1rem;
+    background: #eee;
+    padding: 1rem
+}
+
+.busca input {
+    flex: 1
+}
+
+.tabela {
+    overflow-x: auto;
+
+    padding: 1rem
+}
+
+.container-tabela {
+    background: #eee;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 .6rem
+}
+
+td,
+th {
+    padding: .8rem;
+    text-align: left
+}
+
+td {
+    background: #fff
+}
+
+.paginas {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.painel aside {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex: 0 0 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--azul);
+    padding: 1rem
+}
+
+aside .logo {
+    font-size: 2.2rem
+}
+
+aside .grupo {
+    width: 100%;
+    border-top: 1px solid #333;
+    padding-top: 1rem;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .8rem
+}
+
+aside .grupo.baixo {
+    margin-top: auto
+}
+
+aside .grupo a {
+    border-bottom: 2px solid transparent;
+    padding-bottom: .2rem
+}
+
+aside .grupo a.ativo {
+    border-color: var(--vermelho)
+}
+
+aside details {
+    margin-top: 3rem;
+    text-align: center
+}
+
+aside summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 2.2rem
+}
+
+.avatar {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto;
+    border: 4px solid #111;
+    border-radius: 50%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    font-size: 3rem
+}
+
+.avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.avatar img[hidden] {
+    display: none
+}
+
+.foto-card {
+    height: 220px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    font-size: 3rem
+}
+
+.foto-card img[hidden] {
+    display: none
+}
+
+.foto-card img {
+    position: absolute;
+    inset: 0
+}
+
+.naver {
+    box-shadow: 0px 0px 2px 2px grey;
+}
+
+footer {
+    padding-top: 5vh;
+    padding-bottom: 5vh;
+    background-color: #96bbfb;
+}
+
+Footer · CSS .rodape {
+    background: #96bbfb;
+    color: #111;
+    margin-top: 3rem;
+    padding: 2rem;
+}
+
+
+.rodape-colunas {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 2rem;
+}
+
+.rodape h3 {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin: 0 0 .8rem;
+}
+
+.rodape ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rodape li {
+    margin-bottom: .4rem;
+    font-size: .9rem;
+}
+
+.rodape a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.rodape li a:hover {
+    text-decoration: underline;
+}
+
+.rodape a:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 2px;
+}
+
+.rodape-redes {
+    display: flex;
+    gap: .9rem;
+    font-size: 1.3rem;
+}

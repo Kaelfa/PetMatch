@@ -1,0 +1,24 @@
+@model List<Animal>
+<header class="hero">
+  <h1>Faça a <span>Diferença</span></h1>
+  <p>Adote um pet em necessidade</p>
+  <a class="botao" asp-controller="Animais" asp-action="Index">Adote agora</a>
+</header>
+@foreach (var (tipo, titulo) in new[] { ("Gato", "Gatos"), ("Cachorro", "Cachorros") })
+{
+  <h2>@titulo procurando donos</h2>
+  <div class="carrossel">
+    <button onclick="this.nextElementSibling.scrollBy(-300,0)" aria-label="Anterior">‹</button>
+    <div>
+      @foreach (var a in Model.Where(x => x.Tipo == tipo))
+      {
+        <figure>
+          <div class="foto-card">🐾<img src="~/img/animais/@(a.ID).jpg" asp-append-version="true" alt="@a.Nome"
+                                          onerror="this.hidden=true" /></div>
+            <figcaption>@a.Nome - @a.Idade @(a.Idade == 1 ? "ano" : "anos")</figcaption>
+          </figure>
+        }
+      </div>
+      <button onclick="this.previousElementSibling.scrollBy(300,0)" aria-label="Próximo">›</button>
+    </div>
+  }

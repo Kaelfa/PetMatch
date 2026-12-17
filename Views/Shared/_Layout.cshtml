@@ -1,0 +1,107 @@
+@{
+  var controller = ViewContext.RouteData.Values["controller"] as string;
+  var action = ViewContext.RouteData.Values["action"] as string;
+  var painel = User.Identity!.IsAuthenticated && controller is "Animais" or "Usuarios";
+  var main = controller is "Home";
+  string Ativo(string c, string a) => controller == c && action == a ? "ativo" : "";
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PetMatch</title>
+  <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+</head>
+
+<body class="@(painel ? "painel" : "")">
+  @if (painel)
+  {
+    <aside>
+      <a class="logo" asp-controller="Home" asp-action="Index" aria-label="Início">🐾</a>
+      <div class="grupo">
+        <a class="@Ativo("Animais", "Index")" asp-controller="Animais" asp-action="Index">Listar animais</a>
+      </div>
+      <div class="grupo baixo">
+        @if (User.IsInRole("Administrador"))
+        {
+          <a class="@Ativo("Usuarios", "Index")" asp-controller="Usuarios" asp-action="Index">Listar usuários</a>
+          <a class="@Ativo("Animais", "Cadastrar")" asp-controller="Animais" asp-action="Cadastrar">Cadastrar Animais</a>
+        }
+      </div>
+      <details>
+        <summary aria-label="Minha conta">👤</summary>
+        <form asp-controller="Conta" asp-action="Sair" method="post"><button>Sair</button></form>
+      </details>
+    </aside>
+  }
+  else
+  {
+    <nav class="naver">
+      <a asp-controller="Home" asp-action="Index" aria-label="Início">🐾</a>
+      @if (User.Identity!.IsAuthenticated)
+      {
+        <a asp-controller="Animais" asp-action="Index">Painel</a>
+        <form asp-controller="Conta" asp-action="Sair" method="post"><button>Sair</button></form>
+      }
+      else
+      {
+        <a asp-controller="Conta" asp-action="Login">Entrar</a>
+        <a asp-controller="Conta" asp-action="Cadastro">Cadastrar</a>
+      }
+    </nav>
+  }
+  <main>@RenderBody()</main>
+  @if (main)
+  {
+    <footer class="rodape">
+      <div class="rodape-colunas">
+        <div>
+          <h3><b>Colabore conosco</b></h3>
+          <ul>
+            <li><a href="#">Voluntarie-se</a></li>
+            <li><a href="#">Doe financeiramente</a></li>
+            <li><a href="#">Divulgar</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3><b>Nossas redes</b></h3>
+          <div class="rodape-redes">
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3><b>Animal em necessidade?</b></h3>
+          <ul>
+            <li><a href="#">Denuncie</a></li>
+            <li><a href="#">Procure uma filial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3><b>Sobre nós</b></h3>
+          <ul>
+            <li><a href="#">Nossa missão</a></li>
+            <li><a href="#">Nossa história</a></li>
+            <li><a href="#">Onde você entra</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3><b>Sobre os pets</b></h3>
+          <ul>
+            <li><a href="#">Gatos</a></li>
+            <li><a href="#">Cachorros</a></li>
+            <li><a href="#">Outros animais</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  }
+  <script src="~/js/foto.js" asp-append-version="true"></script>
+</body>
+
+</html>

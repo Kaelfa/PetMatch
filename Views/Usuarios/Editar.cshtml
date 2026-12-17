@@ -1,0 +1,14 @@
+@model UsuarioForm
+<form method="post" enctype="multipart/form-data" class="cartao">
+  <h1>Editar Usuário</h1>
+  <partial name="_Foto" model='("usuarios", Model.ID, "👤")' />
+  <div asp-validation-summary="All"></div>
+  <label asp-for="Nome"></label><input asp-for="Nome" />
+  <label asp-for="Email"></label><input asp-for="Email" />
+  <label asp-for="Telefone"></label><input asp-for="Telefone" />
+  <label asp-for="Senha"></label><input asp-for="Senha" placeholder="Em branco mantém a atual" />
+  <label asp-for="Confirmar"></label><input asp-for="Confirmar" />
+  <label><input asp-for="Ativo" /> Ativo</label>
+  <label><input asp-for="Administrador" /> Administrador</label>
+  <button class="botao">Salvar edição</button>
+</form>

@@ -1,0 +1,14 @@
+@model (string Pasta, int Id, string Icone)
+<div class="avatar">
+  <span>@Model.Icone</span>
+  @if (Model.Id > 0)
+  {
+    <img src="~/img/@Model.Pasta/@(Model.Id).jpg" asp-append-version="true" alt="Foto atual" onerror="this.hidden=true" />
+  }
+  else
+  {
+
+    <img hidden alt="Prévia da foto" />
+  }
+</div>
+<label for="Foto">Foto</label><input type="file" id="Foto" name="Foto" accept="image/*" />
